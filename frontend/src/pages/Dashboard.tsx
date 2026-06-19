@@ -1,4 +1,5 @@
 import React from 'react';
+import ErrorBoundary from '../components/ErrorBoundary';
 import { useDashboardStats } from '../hooks';
 
 const statCards = [
@@ -31,50 +32,63 @@ const Dashboard: React.FC = () => {
   }
 
   return (
-    <div className="dashboard">
-      <div className="dashboard-header">
-        <h2>Dashboard</h2>
-        <p className="dashboard-subtitle">
-          Tent of Trials System Overview
-        </p>
-      </div>
+    <ErrorBoundary
+      name="Dashboard"
+      fallbackTitle="Dashboard temporarily unavailable"
+      fallbackMessage="The dashboard hit a rendering problem. Retry this section or reload the page to recover."
+    >
+      <div className="dashboard">
+        <div className="dashboard-header">
+          <h2>Dashboard</h2>
+          <p className="dashboard-subtitle">
+            Tent of Trials System Overview
+          </p>
+        </div>
 
-      <div className="stats-grid">
-        {statCards.map((card) => (
-          <div key={card.key} className="stat-card">
-            <div
-              className="stat-card-indicator"
-              style={{ backgroundColor: card.color }}
-            />
-            <div className="stat-card-content">
-              <span className="stat-card-label">{card.label}</span>
-              <span
-                className="stat-card-value"
-                style={{ color: card.color }}
-              >
-                {String((stats as any)?.[card.key] ?? ' - ')}
-                {card.suffix || ''}
-              </span>
+        <ErrorBoundary
+          name="DashboardStatCards"
+          tone="card"
+          fallbackTitle="Stats unavailable"
+          fallbackMessage="A dashboard stat failed to render. Other dashboard panels remain available."
+        >
+          <div className="stats-grid">
+            {statCards.map((card) => (
+              <div key={card.key} className="stat-card">
+                <div
+                  className="stat-card-indicator"
+                  style={{ backgroundColor: card.color }}
+                />
+                <div className="stat-card-content">
+                  <span className="stat-card-label">{card.label}</span>
+                  <span
+                    className="stat-card-value"
+                    style={{ color: card.color }}
+                  >
+                    {String((stats as any)?.[card.key] ?? ' - ')}
+                    {card.suffix || ''}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </ErrorBoundary>
+
+        <div className="dashboard-panels">
+          <div className="panel">
+            <h3>Recent Activity</h3>
+            <div className="panel-placeholder">
+              Activity feed will appear here
             </div>
           </div>
-        ))}
-      </div>
-
-      <div className="dashboard-panels">
-        <div className="panel">
-          <h3>Recent Activity</h3>
-          <div className="panel-placeholder">
-            Activity feed will appear here
-          </div>
-        </div>
-        <div className="panel">
-          <h3>System Health</h3>
-          <div className="panel-placeholder">
-            Health metrics will appear here
+          <div className="panel">
+            <h3>System Health</h3>
+            <div className="panel-placeholder">
+              Health metrics will appear here
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </ErrorBoundary>
   );
 };
 
