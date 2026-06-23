@@ -826,3 +826,58 @@ tbody tr:last-child td {
         display: none !important;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* SECTION FALLBACKS                                                  */
+/* ------------------------------------------------------------------ */
+
+.section-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem;
+    color: #f8fafc;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-left: 3px solid #eab308;
+    border-radius: 8px;
+}
+
+.section-fallback-title {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+.section-fallback-message {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+
+.section-fallback-action {
+    margin-top: 0.25rem;
+}
+
+.app-header-fallback {
+    margin: 0;
+    border-radius: 0;
+}
+
+.app-sidebar-fallback {
+    align-self: stretch;
+    min-width: 12rem;
+}
+
+.app-content-fallback {
+    width: 100%;
+}
+
+.dashboard-stats-fallback {
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-panels-fallback {
+    margin-top: 1.5rem;
+}

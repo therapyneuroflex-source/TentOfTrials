@@ -1,5 +1,6 @@
 import React from 'react';
 import Header from './Header';
+import { SectionFallback } from './SectionFallback';
 import Sidebar from './Sidebar';
 
 interface LayoutProps {
@@ -11,13 +12,31 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="app-layout">
-      <Header
-        onMenuToggle={() => setSidebarOpen((prev) => !prev)}
-      />
+      <SectionFallback
+        title="Header unavailable"
+        message="The top navigation could not be displayed."
+        className="app-header-fallback"
+      >
+        <Header
+          onMenuToggle={() => setSidebarOpen((prev) => !prev)}
+        />
+      </SectionFallback>
       <div className="app-body">
-        <Sidebar isOpen={sidebarOpen} />
+        <SectionFallback
+          title="Sidebar unavailable"
+          message="The sidebar navigation could not be displayed."
+          className="app-sidebar-fallback"
+        >
+          <Sidebar isOpen={sidebarOpen} />
+        </SectionFallback>
         <main className="app-content">
-          {children}
+          <SectionFallback
+            title="Page unavailable"
+            message="This page could not be displayed."
+            className="app-content-fallback"
+          >
+            {children}
+          </SectionFallback>
         </main>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { SectionFallback } from '../components/SectionFallback';
 import { useDashboardStats } from '../hooks';
 
 const statCards = [
@@ -39,41 +40,53 @@ const Dashboard: React.FC = () => {
         </p>
       </div>
 
-      <div className="stats-grid">
-        {statCards.map((card) => (
-          <div key={card.key} className="stat-card">
-            <div
-              className="stat-card-indicator"
-              style={{ backgroundColor: card.color }}
-            />
-            <div className="stat-card-content">
-              <span className="stat-card-label">{card.label}</span>
-              <span
-                className="stat-card-value"
-                style={{ color: card.color }}
-              >
-                {String((stats as any)?.[card.key] ?? ' - ')}
-                {card.suffix || ''}
-              </span>
+      <SectionFallback
+        title="Stats unavailable"
+        message="The dashboard metrics could not be displayed."
+        className="dashboard-stats-fallback"
+      >
+        <div className="stats-grid">
+          {statCards.map((card) => (
+            <div key={card.key} className="stat-card">
+              <div
+                className="stat-card-indicator"
+                style={{ backgroundColor: card.color }}
+              />
+              <div className="stat-card-content">
+                <span className="stat-card-label">{card.label}</span>
+                <span
+                  className="stat-card-value"
+                  style={{ color: card.color }}
+                >
+                  {String((stats as any)?.[card.key] ?? ' - ')}
+                  {card.suffix || ''}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </SectionFallback>
+
+      <SectionFallback
+        title="Dashboard panels unavailable"
+        message="The dashboard panels could not be displayed."
+        className="dashboard-panels-fallback"
+      >
+        <div className="dashboard-panels">
+          <div className="panel">
+            <h3>Recent Activity</h3>
+            <div className="panel-placeholder">
+              Activity feed will appear here
             </div>
           </div>
-        ))}
-      </div>
-
-      <div className="dashboard-panels">
-        <div className="panel">
-          <h3>Recent Activity</h3>
-          <div className="panel-placeholder">
-            Activity feed will appear here
+          <div className="panel">
+            <h3>System Health</h3>
+            <div className="panel-placeholder">
+              Health metrics will appear here
+            </div>
           </div>
         </div>
-        <div className="panel">
-          <h3>System Health</h3>
-          <div className="panel-placeholder">
-            Health metrics will appear here
-          </div>
-        </div>
-      </div>
+      </SectionFallback>
     </div>
   );
 };
