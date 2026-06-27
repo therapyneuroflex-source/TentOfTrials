@@ -1,0 +1,37 @@
+.error-boundary-fallback {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #f8fafc;
+  padding: 1rem;
+}
+
+.error-boundary-fallback.compact {
+  padding: 0.75rem;
+}
+
+.error-boundary-fallback h2,
+.error-boundary-fallback h3 {
+  color: #f8fafc;
+  margin: 0 0 0.5rem;
+}
+
+.error-boundary-fallback h2 {
+  font-size: 1.25rem;
+}
+
+.error-boundary-fallback h3 {
+  font-size: 1rem;
+}
+
+.error-boundary-fallback p {
+  color: #94a3b8;
+  margin: 0;
+}
+
+.error-boundary-fallback .error-boundary-detail {
+  color: #eab308;
+  display: block;
+  font-size: 0.875rem;
+  margin-top: 0.75rem;
+}
