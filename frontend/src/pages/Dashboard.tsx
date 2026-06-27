@@ -1,5 +1,6 @@
 import React from 'react';
 import { useDashboardStats } from '../hooks';
+import ErrorBoundary from '../components/ErrorBoundary';
 
 const statCards = [
   { key: 'totalUsers', label: 'Total Users', color: '#4f46e5' },
@@ -9,6 +10,30 @@ const statCards = [
   { key: 'errorRate', label: 'Error Rate', color: '#7c3aed', suffix: '%' },
   { key: 'uptime', label: 'Uptime', color: '#0891b2', suffix: '%' },
 ];
+
+interface StatCardProps {
+  card: typeof statCards[number];
+  value: unknown;
+}
+
+const StatCard: React.FC<StatCardProps> = ({ card, value }) => (
+  <div className="stat-card">
+    <div
+      className="stat-card-indicator"
+      style={{ backgroundColor: card.color }}
+    />
+    <div className="stat-card-content">
+      <span className="stat-card-label">{card.label}</span>
+      <span
+        className="stat-card-value"
+        style={{ color: card.color }}
+      >
+        {String(value ?? ' - ')}
+        {card.suffix || ''}
+      </span>
+    </div>
+  </div>
+);
 
 const Dashboard: React.FC = () => {
   const { data: stats, isLoading, error } = useDashboardStats();
@@ -39,26 +64,21 @@ const Dashboard: React.FC = () => {
         </p>
       </div>
 
-      <div className="stats-grid">
-        {statCards.map((card) => (
-          <div key={card.key} className="stat-card">
-            <div
-              className="stat-card-indicator"
-              style={{ backgroundColor: card.color }}
+      <ErrorBoundary
+        fallbackTitle="Stats unavailable"
+        fallbackMessage="Dashboard stat cards could not be rendered."
+        compact
+      >
+        <div className="stats-grid">
+          {statCards.map((card) => (
+            <StatCard
+              key={card.key}
+              card={card}
+              value={stats?.[card.key as keyof typeof stats]}
             />
-            <div className="stat-card-content">
-              <span className="stat-card-label">{card.label}</span>
-              <span
-                className="stat-card-value"
-                style={{ color: card.color }}
-              >
-                {String((stats as any)?.[card.key] ?? ' - ')}
-                {card.suffix || ''}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </ErrorBoundary>
 
       <div className="dashboard-panels">
         <div className="panel">
